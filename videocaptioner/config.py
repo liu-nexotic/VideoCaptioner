@@ -17,7 +17,7 @@ AUTHOR = "Weifeng"
 # Intel compatibility fork: this build tracks the feat/intel-arc-openvino branch.
 IS_INTEL_FORK = True
 BRANCH_NAME = "feat/intel-arc-openvino"
-INTEL_BUILD = 10  # bump with every Intel build (matches the -intel.N release tag)
+INTEL_BUILD = 11  # bump with every Intel build (matches the -intel.N release tag)
 FORK_OWNER = "liu-nexotic"
 FORK_REPO = "VideoCaptioner"
 
