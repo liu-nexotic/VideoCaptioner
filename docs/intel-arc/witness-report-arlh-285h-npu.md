@@ -30,9 +30,12 @@
 - 2026-12-07 对 NPU 执行 PnP 复位后复测：
   - 21.6 秒短片：NPU `4.1 s`，`5.3x`，正常；
   - 21.97 分钟合成语音：22 个 60 秒块，连续两次完整跑完，均 `11.3x`，**未复现**
-    `KV-Cache is full`。
+    `KV-Cache is full`；
+  - 真实 22:20 视频、**240 秒分块**：6 块全部跑完，`108.4 s`，`12.4x`，
+    **未报错**、未回退 CPU。
 - 因此该异常 **不是“音频超过固定时长必现”**；更像是 NPU 驱动/编译缓存的一种
-  遗留状态。PnP 复位可以恢复，但不能证明根因已消除。
+  遗留状态。PnP 复位可以恢复；240 秒分块在本次真实视频上也没有复现，但不能
+  证明根因已消除。
 
 ---
 
@@ -170,16 +173,51 @@ Transcription finished: 1317.9s audio in 116.4s (11.3x realtime)
 
 未出现 `KV-Cache is full`，SRT 25,371 字节，正常保存。
 
-### 3.4 复测结论
+### 3.4 240 秒分块：真实 22:20 视频
+
+2026-12-07 20:09，用真实视频 `test.mp4`（22:20.13，1920×1080，AAC 48 kHz
+立体声）测试 NPU 在 **240 秒分块** 下的表现：
+
+- 用本机 ffmpeg 提取 16 kHz 单声道 WAV（41.9 MB）；
+- 设置 `VIDEOCAPTIONER_NPU_CHUNK_SECONDS=240`；
+- 设备 `intel_npu`，模型 `large-v3-turbo` int8，语言 `en`；
+- 共 6 块：5 × 240 s + 1 × 140.1 s。
+
+结果：
+
+| 块 | 音频 | 耗时 | 倍速 |
+| --- | --- | --- | --- |
+| 1/6 | 240.0 s | 20.4 s | 11.8x |
+| 2/6 | 240.0 s | 20.7 s | 11.6x |
+| 3/6 | 240.0 s | 20.8 s | 11.6x |
+| 4/6 | 240.0 s | 18.4 s | 13.0x |
+| 5/6 | 240.0 s | 20.1 s | 12.0x |
+| 6/6 | 140.1 s | 8.0 s | 17.5x |
+| **合计** | **1340.1 s** | **108.4 s** | **12.4x** |
+
+- **没有** `KV-Cache is full`；
+- **没有**回退 CPU；
+- SRT 35,686 字节，正常保存；
+- 这是真实视频音频，比 3.3 节的重复 TTS 更接近实际使用。
+
+对比历史失败：60 秒分块在第 17/24 块失败；240 秒分块只有 6 次 generate 调用，
+本次全部通过。说明 `KV-Cache is full` 与 **调用次数/运行状态** 相关，而不只是
+音频总时长。
+
+### 3.5 复测结论
 
 - **未复现**历史异常；
-- 同一台机器、同一模型、同一 NPU、同样的 60 秒分块，复位后连续两次长音频均通过；
+- 同一台机器、同一模型、同一 NPU，复位后：
+  - 60 秒分块连续两次 22 分钟通过；
+  - 240 秒分块在真实 22:20 视频上 6 块全部通过，`12.4x`；
 - 说明异常与 **NPU 驱动/编译缓存的运行状态** 相关，而不是“到了 chunk 17 必现”；
-- 但不能据此认为问题已修复：原始 1420 秒播客音频与本次合成语音不同，且历史异常
-  只在特定状态下出现。
+- 也不能据此认为问题已修复：原始 1420 秒播客音频与本次视频音频不同，且历史异常
+  只在特定状态下出现；
+- 240 秒分块是一个值得继续验证的方向：如果能用更多真实视频重复通过，可考虑对
+  ARL-H 正式版放宽 240 秒；155H QS 仍应保持 60 秒。
 
-> 注意：本次长音频是 21.6 秒 TTS 重复 61 次，语音内容和停顿模式比原始播客更单一；
-> 如果异常与“每块生成 token 数”有关，合成音频可能低估了触发概率。
+> 注意：3.3 节长音频是 21.6 秒 TTS 重复 61 次，语音内容和停顿模式比原始播客更单一；
+> 3.4 节是真实视频，但不能替代原始 1420 秒播客文件。
 
 ---
 
@@ -191,7 +229,7 @@ Transcription finished: 1317.9s audio in 116.4s (11.3x realtime)
 | 发生位置 | Level Zero / NPU KMD 看门狗 | NPU Whisper 插件内部 |
 | 系统影响 | 曾有 WER `Kernel_141` | 未观察到 WER / 冻屏 |
 | 应用行为 | 回退 CPU，从 0 重跑 | 回退 CPU，从 0 重跑 |
-| 复测 | 60 秒分块仍可能在 chunk 15 左右失败 | PnP 复位后 22 块连续两次通过 |
+| 复测 | 60 秒分块仍可能在 chunk 15 左右失败 | 60 秒 22 块 ×2、240 秒 6 块均通过 |
 
 两者都不是普通 Python 异常，应用只能捕获后切换设备。
 
@@ -220,7 +258,9 @@ Transcription finished: 1317.9s audio in 116.4s (11.3x realtime)
 3. 代码侧可评估：
    - 每 N 个 chunk 重建 NPU pipeline 或显式清理 KV cache；
    - 长音频默认使用 CPU / Arc 140T（f32），NPU 仅用于短片；
-   - NPU 失败后记录更明确的回退原因，避免 12-05 那种“选了 NPU 实际跑 CPU”但日志不完整。
+   - NPU 失败后记录更明确的回退原因，避免 12-05 那种“选了 NPU 实际跑 CPU”但日志不完整；
+   - ARL-H 正式版可继续用真实视频验证 240 秒分块；如果多个文件都能稳定通过，
+     可考虑对 ARL-H 放宽到 240 秒，155H QS 仍保持 60 秒。
 4. 不要删除 3.58 GB 的 `.cache`、42 个 `.cl_cache` 和 6 个 `.blob`；这些是本机
    Arc 140T/NPU 的有效编译产物。
 
@@ -238,7 +278,10 @@ Transcription finished: 1317.9s audio in 116.4s (11.3x realtime)
   复位后 21.6 秒 NPU 基线；
 - [`evidence/arlh-285h-npu/2026-12-07-npu-long-1.err.txt`](evidence/arlh-285h-npu/2026-12-07-npu-long-1.err.txt)、
   [`2026-12-07-npu-long-2.err.txt`](evidence/arlh-285h-npu/2026-12-07-npu-long-2.err.txt)：
-  两次 21.97 分钟复测。
+  两次 21.97 分钟复测；
+- [`evidence/arlh-285h-npu/2026-12-07-npu-240s.err.txt`](evidence/arlh-285h-npu/2026-12-07-npu-240s.err.txt)、
+  [`2026-12-07-npu-240s.out.txt`](evidence/arlh-285h-npu/2026-12-07-npu-240s.out.txt)：
+  真实 22:20 视频、240 秒分块、6 块全部通过。
 
 复测命令（在笔记本上，使用安装版 runtime）：
 
@@ -251,6 +294,18 @@ $worker = "$env:LOCALAPPDATA\VideoCaptioner-IntelArc\runtime\Lib\site-packages\v
   --model-dir "$env:LOCALAPPDATA\VideoCaptioner\models" `
   --device intel_npu --precision int8 --language en `
   --output C:\Users\Public\Documents\npu_long.srt
+```
+
+240 秒分块复测（真实视频）：
+
+```powershell
+$env:VIDEOCAPTIONER_NPU_CHUNK_SECONDS = "240"
+& $rt $worker `
+  --audio C:\Users\Public\Documents\test_16k.wav `
+  --model large-v3-turbo `
+  --model-dir "$env:LOCALAPPDATA\VideoCaptioner\models" `
+  --device intel_npu --precision int8 --language en `
+  --output C:\Users\Public\Documents\test_npu_240.srt
 ```
 
 ---
