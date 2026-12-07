@@ -55,7 +55,10 @@ videocaptioner-gui
 > [`docs/intel-arc/witness-report-155h-qs.md`](docs/intel-arc/witness-report-155h-qs.md)。
 >
 > 2026-12 起笔记本测试平台已换为 **Core Ultra 9 285H（Arrow Lake-H）正式版**；
-> 下文 v10/v11 的性能与问题数据仍来自上面的 155H QS 样品，新平台数据待补。
+> 下文 v10/v11 的性能与问题数据仍来自上面的 155H QS 样品。285H 首批数据：
+> NPU 短片 5.3x，21.97 分钟 22 块两次 11.3x；历史 1420 秒音频曾在 chunk 17/24
+> 报 `KV-Cache is full` 并回退 CPU（7.9x），详见
+> [`docs/intel-arc/witness-report-arlh-285h-npu.md`](docs/intel-arc/witness-report-arlh-285h-npu.md)。
 
 ### 2.1 v10 实测（2026-11-27）
 
