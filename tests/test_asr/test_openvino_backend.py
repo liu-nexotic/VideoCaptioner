@@ -131,10 +131,13 @@ def test_gpu_precision_hint_explicit_and_env(monkeypatch):
     from videocaptioner.core.asr.openvino_asr import _gpu_precision_hint
 
     assert _gpu_precision_hint("GPU", "f32") == "f32"
-    assert _gpu_precision_hint("GPU", "fp16") == "fp16"
+    assert _gpu_precision_hint("GPU", "fp16") == "f16"
+    assert _gpu_precision_hint("GPU", "f16") == "f16"
 
     monkeypatch.setenv("VIDEOCAPTIONER_OPENVINO_GPU_PRECISION", "fp16")
-    assert _gpu_precision_hint("GPU") == "fp16"
+    assert _gpu_precision_hint("GPU") == "f16"
+    monkeypatch.setenv("VIDEOCAPTIONER_OPENVINO_GPU_PRECISION", "f16")
+    assert _gpu_precision_hint("GPU") == "f16"
     assert _gpu_precision_hint("CPU") == ""
 
 

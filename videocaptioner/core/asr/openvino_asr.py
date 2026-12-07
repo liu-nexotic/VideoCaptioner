@@ -148,17 +148,21 @@ def _gpu_precision_hint(device: str, explicit: str = "") -> str:
     Whisper encoder; f32 kernels work. Discrete Arc GPUs are fine with fp16, so
     only integrated GPUs default to f32.
 
-    Override with ``VIDEOCAPTIONER_OPENVINO_GPU_PRECISION=f32|fp16``.
+    Override with ``VIDEOCAPTIONER_OPENVINO_GPU_PRECISION=f32|fp16|f16``.
     """
     hint = (explicit or "").strip().lower()
     if not (device or "").upper().startswith("GPU"):
         return ""
-    if hint not in ("f32", "fp16"):
+    if hint not in ("f32", "fp16", "f16"):
         hint = os.environ.get(
             "VIDEOCAPTIONER_OPENVINO_GPU_PRECISION", ""
         ).strip().lower()
-    if hint in ("f32", "fp16"):
-        return hint
+    if hint == "f32":
+        return "f32"
+    if hint in ("fp16", "f16"):
+        # OpenVINO's INFERENCE_PRECISION_HINT uses "f16", not "fp16";
+        # passing "fp16" fails at compile_model() on 2026.4.1.
+        return "f16"
     try:
         from ..utils.hardware import intel_gpu_devices
 
