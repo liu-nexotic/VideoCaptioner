@@ -1,0 +1,138 @@
+Downloading model file: OpenVINO/whisper-large-v3-turbo-int8-ov/added_tokens.json (33.8KB)
+Downloading model file: OpenVINO/whisper-large-v3-turbo-int8-ov/config.json (1.2KB)
+Downloading model file: OpenVINO/whisper-large-v3-turbo-int8-ov/generation_config.json (3.7KB)
+Downloading model file: OpenVINO/whisper-large-v3-turbo-int8-ov/merges.txt (482.3KB)
+Downloading model file: OpenVINO/whisper-large-v3-turbo-int8-ov/normalizer.json (51.4KB)
+Downloading model file: OpenVINO/whisper-large-v3-turbo-int8-ov/openvino_config.json (622.0B)
+Downloading model file: OpenVINO/whisper-large-v3-turbo-int8-ov/openvino_decoder_model.bin (164.5MB)
+Downloading model file: OpenVINO/whisper-large-v3-turbo-int8-ov/openvino_decoder_model.xml (382.5KB)
+Downloading model file: OpenVINO/whisper-large-v3-turbo-int8-ov/openvino_detokenizer.bin (718.9KB)
+Downloading model file: OpenVINO/whisper-large-v3-turbo-int8-ov/openvino_detokenizer.xml (9.5KB)
+Downloading model file: OpenVINO/whisper-large-v3-turbo-int8-ov/openvino_encoder_model.bin (615.4MB)
+Downloading model file: OpenVINO/whisper-large-v3-turbo-int8-ov/openvino_encoder_model.xml (1.4MB)
+Downloading model file: OpenVINO/whisper-large-v3-turbo-int8-ov/openvino_tokenizer.bin (1.8MB)
+Downloading model file: OpenVINO/whisper-large-v3-turbo-int8-ov/openvino_tokenizer.xml (26.5KB)
+Downloading model file: OpenVINO/whisper-large-v3-turbo-int8-ov/preprocessor_config.json (357.0B)
+Downloading model file: OpenVINO/whisper-large-v3-turbo-int8-ov/special_tokens_map.json (2.1KB)
+Downloading model file: OpenVINO/whisper-large-v3-turbo-int8-ov/tokenizer.json (3.7MB)
+Downloading model file: OpenVINO/whisper-large-v3-turbo-int8-ov/tokenizer_config.json (276.2KB)
+Downloading model file: OpenVINO/whisper-large-v3-turbo-int8-ov/vocab.json (815.9KB)
+Loading OpenVINO model: C:\Users\l250h\AppData\Local\VideoCaptioner\models\openvino\whisper-large-v3-turbo-int8-ov (device: NPU, precision: int8)
+2026-12-04 17:50:39 - openvino_asr - WARNING - Model large-v3-turbo is heavy for Intel NPU (Meteor Lake); small/base are recommended, GPU is preferred for large models
+Active OpenVINO runtime device: NPU · Intel(R) AI Boost (int8)
+Transcribing chunk 1/24 (0.0s - 60.0s)
+Chunk 1/24 done in 6.8s: 60.0s audio, 8.9x realtime
+Transcribing chunk 2/24 (60.0s - 120.0s)
+Chunk 2/24 done in 2.8s: 60.0s audio, 21.2x realtime
+Transcribing chunk 3/24 (120.0s - 180.0s)
+Chunk 3/24 done in 2.8s: 60.0s audio, 21.3x realtime
+Transcribing chunk 4/24 (180.0s - 240.0s)
+Chunk 4/24 done in 6.7s: 60.0s audio, 9.0x realtime
+Transcribing chunk 5/24 (240.0s - 300.0s)
+Chunk 5/24 done in 5.5s: 60.0s audio, 10.9x realtime
+Transcribing chunk 6/24 (300.0s - 360.0s)
+Chunk 6/24 done in 5.6s: 60.0s audio, 10.7x realtime
+Transcribing chunk 7/24 (360.0s - 420.0s)
+Chunk 7/24 done in 6.4s: 60.0s audio, 9.4x realtime
+Transcribing chunk 8/24 (420.0s - 480.0s)
+Chunk 8/24 done in 6.8s: 60.0s audio, 8.8x realtime
+Transcribing chunk 9/24 (480.0s - 540.0s)
+Chunk 9/24 done in 6.6s: 60.0s audio, 9.1x realtime
+Transcribing chunk 10/24 (540.0s - 600.0s)
+Chunk 10/24 done in 6.4s: 60.0s audio, 9.3x realtime
+Transcribing chunk 11/24 (600.0s - 660.0s)
+Chunk 11/24 done in 6.7s: 60.0s audio, 8.9x realtime
+Transcribing chunk 12/24 (660.0s - 720.0s)
+Chunk 12/24 done in 6.2s: 60.0s audio, 9.6x realtime
+Transcribing chunk 13/24 (720.0s - 780.0s)
+Chunk 13/24 done in 6.0s: 60.0s audio, 9.9x realtime
+Transcribing chunk 14/24 (780.0s - 840.0s)
+Chunk 14/24 done in 6.0s: 60.0s audio, 10.0x realtime
+Transcribing chunk 15/24 (840.0s - 900.0s)
+Chunk 15/24 done in 5.3s: 60.0s audio, 11.3x realtime
+Transcribing chunk 16/24 (900.0s - 960.0s)
+Chunk 16/24 done in 8.2s: 60.0s audio, 7.3x realtime
+Transcribing chunk 17/24 (960.0s - 1020.0s)
+2026-12-04 17:55:22 - openvino_asr - WARNING - NPU inference failed (Exception from src\inference\src\cpp\infer_request.cpp:246:
+Exception from src\plugins\intel_npu\src\plugin\npuw\whisper\whisper_infer_request.cpp:78:
+KV-Cache is full.
+
+); falling back to Intel CPU because the integrated GPU shares the display and can freeze the screen
+Loading OpenVINO model: C:\Users\l250h\AppData\Local\VideoCaptioner\models\openvino\whisper-large-v3-turbo-int8-ov (device: CPU, precision: int8)
+Active OpenVINO runtime device: CPU · Intel(R) Core(TM) Ultra 9 285H (int8)
+Transcribing chunk 1/6 (0.0s - 240.0s)
+Chunk 1/6 done in 26.2s: 240.0s audio, 9.2x realtime
+Transcribing chunk 2/6 (240.0s - 480.0s)
+Chunk 2/6 done in 33.5s: 240.0s audio, 7.2x realtime
+Transcribing chunk 3/6 (480.0s - 720.0s)
+Loading OpenVINO model: C:\Users\l250h\AppData\Local\VideoCaptioner\models\openvino\whisper-large-v3-turbo-int8-ov (device: GPU, precision: int8, hint: f32)
+Active OpenVINO runtime device: GPU · Intel(R) Arc(TM) 140T GPU (16GB) (iGPU) (int8, f32)
+Transcribing chunk 1/6 (0.0s - 240.0s)
+Chunk 1/6 done in 29.6s: 240.0s audio, 8.1x realtime
+Transcribing chunk 2/6 (240.0s - 480.0s)
+Chunk 2/6 done in 39.4s: 240.0s audio, 6.1x realtime
+Transcribing chunk 3/6 (480.0s - 720.0s)
+Chunk 3/6 done in 45.9s: 240.0s audio, 5.2x realtime
+Transcribing chunk 4/6 (720.0s - 960.0s)
+Chunk 4/6 done in 30.0s: 240.0s audio, 8.0x realtime
+Transcribing chunk 5/6 (960.0s - 1200.0s)
+Chunk 5/6 done in 69.7s: 240.0s audio, 3.4x realtime
+Transcribing chunk 6/6 (1200.0s - 1420.0s)
+Chunk 6/6 done in 19.8s: 220.0s audio, 11.1x realtime
+Transcription finished: 1420.0s audio in 234.3s (6.1x realtime)
+Loading OpenVINO model: C:\Users\l250h\AppData\Local\VideoCaptioner\models\openvino\whisper-large-v3-turbo-int8-ov (device: NPU, precision: int8)
+2026-12-04 18:25:51 - openvino_asr - WARNING - Model large-v3-turbo is heavy for Intel NPU (Meteor Lake); small/base are recommended, GPU is preferred for large models
+Active OpenVINO runtime device: NPU · Intel(R) AI Boost (int8)
+Transcribing chunk 1/24 (0.0s - 60.0s)
+Chunk 1/24 done in 4.9s: 60.0s audio, 12.2x realtime
+Transcribing chunk 2/24 (60.0s - 120.0s)
+Chunk 2/24 done in 2.9s: 60.0s audio, 21.0x realtime
+Transcribing chunk 3/24 (120.0s - 180.0s)
+Chunk 3/24 done in 2.8s: 60.0s audio, 21.6x realtime
+Transcribing chunk 4/24 (180.0s - 240.0s)
+Chunk 4/24 done in 6.7s: 60.0s audio, 9.0x realtime
+Transcribing chunk 5/24 (240.0s - 300.0s)
+Chunk 5/24 done in 5.5s: 60.0s audio, 10.9x realtime
+Transcribing chunk 6/24 (300.0s - 360.0s)
+Chunk 6/24 done in 5.6s: 60.0s audio, 10.8x realtime
+Transcribing chunk 7/24 (360.0s - 420.0s)
+Chunk 7/24 done in 6.4s: 60.0s audio, 9.4x realtime
+Transcribing chunk 8/24 (420.0s - 480.0s)
+Chunk 8/24 done in 6.8s: 60.0s audio, 8.8x realtime
+Transcribing chunk 9/24 (480.0s - 540.0s)
+Chunk 9/24 done in 6.5s: 60.0s audio, 9.2x realtime
+Transcribing chunk 10/24 (540.0s - 600.0s)
+Chunk 10/24 done in 6.4s: 60.0s audio, 9.3x realtime
+Transcribing chunk 11/24 (600.0s - 660.0s)
+Chunk 11/24 done in 6.7s: 60.0s audio, 9.0x realtime
+Transcribing chunk 12/24 (660.0s - 720.0s)
+Chunk 12/24 done in 6.3s: 60.0s audio, 9.6x realtime
+Transcribing chunk 13/24 (720.0s - 780.0s)
+Chunk 13/24 done in 6.0s: 60.0s audio, 10.0x realtime
+Transcribing chunk 14/24 (780.0s - 840.0s)
+Chunk 14/24 done in 5.9s: 60.0s audio, 10.1x realtime
+Transcribing chunk 15/24 (840.0s - 900.0s)
+Chunk 15/24 done in 5.3s: 60.0s audio, 11.4x realtime
+Transcribing chunk 16/24 (900.0s - 960.0s)
+Chunk 16/24 done in 8.1s: 60.0s audio, 7.4x realtime
+Transcribing chunk 17/24 (960.0s - 1020.0s)
+2026-12-04 18:27:29 - openvino_asr - WARNING - NPU inference failed (Exception from src\inference\src\cpp\infer_request.cpp:246:
+Exception from src\plugins\intel_npu\src\plugin\npuw\whisper\whisper_infer_request.cpp:78:
+KV-Cache is full.
+
+); falling back to Intel CPU because the integrated GPU shares the display and can freeze the screen
+Loading OpenVINO model: C:\Users\l250h\AppData\Local\VideoCaptioner\models\openvino\whisper-large-v3-turbo-int8-ov (device: CPU, precision: int8)
+Active OpenVINO runtime device: CPU · Intel(R) Core(TM) Ultra 9 285H (int8)
+Transcribing chunk 1/6 (0.0s - 240.0s)
+Chunk 1/6 done in 26.3s: 240.0s audio, 9.1x realtime
+Transcribing chunk 2/6 (240.0s - 480.0s)
+Chunk 2/6 done in 32.5s: 240.0s audio, 7.4x realtime
+Transcribing chunk 3/6 (480.0s - 720.0s)
+Chunk 3/6 done in 31.4s: 240.0s audio, 7.6x realtime
+Transcribing chunk 4/6 (720.0s - 960.0s)
+Chunk 4/6 done in 27.7s: 240.0s audio, 8.6x realtime
+Transcribing chunk 5/6 (960.0s - 1200.0s)
+Chunk 5/6 done in 39.0s: 240.0s audio, 6.2x realtime
+Transcribing chunk 6/6 (1200.0s - 1420.0s)
+Chunk 6/6 done in 21.8s: 220.0s audio, 10.1x realtime
+Transcription finished: 1420.0s audio in 178.8s (7.9x realtime)

@@ -272,6 +272,7 @@ docs/
   intel-arc/test-report.md               # 测试与诊断归档
   intel-arc/test-log-2026-11-27.md       # v10 实测记录
   intel-arc/witness-report-155h-qs.md    # 155H QS（QDF Q3TD）异常目击报告
+  intel-arc/witness-report-arlh-285h-npu.md # 285H 正式版 NPU KV-Cache 目击与复测
   intel-arc/release-v10.md               # v10 发布说明与版本兼容性
 build/
   installer.iss                          # Inno Setup 打包定义
@@ -306,6 +307,7 @@ v11 安装包：272,564,091 字节（259.9 MB），SHA-256
 - [`docs/intel-arc/test-report.md`](docs/intel-arc/test-report.md)：崩溃证据与实测数据
 - [`docs/intel-arc/test-log-2026-11-27.md`](docs/intel-arc/test-log-2026-11-27.md)：v10 实测记录（CPU/GPU/NPU、int8 bug）
 - [`docs/intel-arc/witness-report-155h-qs.md`](docs/intel-arc/witness-report-155h-qs.md)：155H QS（QDF Q3TD）异常目击报告（GPU/NPU/平台）
+- [`docs/intel-arc/witness-report-arlh-285h-npu.md`](docs/intel-arc/witness-report-arlh-285h-npu.md)：285H 正式版 NPU `KV-Cache is full` 目击与复测报告
 - [`docs/intel-arc/release-v10.md`](docs/intel-arc/release-v10.md)：v10 发布说明与已知问题
 - [`docs/intel-arc/release-v11.md`](docs/intel-arc/release-v11.md)：v11 发布说明（NPU 世代分块 + 合成可靠性）
 - [`BRANCH.md`](BRANCH.md)：分支变更摘要

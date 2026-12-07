@@ -1,0 +1,97 @@
+UI startup: QApplication created
+UI startup: constructing MainWindow
+UI startup: window initialized
+UI startup: home page ready
+UI startup: settings page ready
+UI startup: subtitle page ready
+UI startup: batch page ready
+UI startup: main window ready
+UI startup: showing MainWindow
+UI startup: shown, entering event loop
+
+=========== Transcription Task ===========
+Model: FasterWhisper ✨
+Language: Auto
+Word Timestamp: False
+Output Format: SRT
+Model: large-v3-turbo
+Device: intel_npu
+Precision: int8
+VAD Filter: True
+VAD Method: silero_v4
+VAD Threshold: 0.4
+One Word Per Segment: True
+==========================================
+开始转换音频
+开始语音转录
+OpenVINO worker attempt 1/2 (device=intel_npu, precision=int8, hint=auto)
+UI startup: QApplication created
+UI startup: constructing MainWindow
+UI startup: window initialized
+UI startup: home page ready
+UI startup: settings page ready
+UI startup: subtitle page ready
+UI startup: batch page ready
+UI startup: main window ready
+UI startup: showing MainWindow
+UI startup: shown, entering event loop
+
+=========== Transcription Task ===========
+Model: FasterWhisper ✨
+Language: Auto
+Word Timestamp: False
+Output Format: SRT
+Model: large-v3-turbo
+Device: intel_gpu
+GPU Adapter: Intel(R) Arc(TM) 140T GPU (16GB)
+Precision: int8
+VAD Filter: True
+VAD Method: silero_v4
+VAD Threshold: 0.4
+One Word Per Segment: True
+==========================================
+开始转换音频
+开始语音转录
+OpenVINO worker attempt 1/3 (device=intel_gpu, precision=int8, hint=auto)
+OpenVINO active runtime device: GPU · Intel(R) Arc(TM) 140T GPU (16GB) (iGPU) (int8, f32)
+SRT 字幕文件已保存到: C:\Users\l250h\VideoCaptioner\01\subtitle\【原始字幕】01-FasterWhisper ✨-自动检测.srt
+
+=========== Subtitle Processing Task ===========
+Layout: 译文在上
+================================================
+字幕保存到 C:\Users\l250h\VideoCaptioner\01\subtitle\【样式字幕】01-FasterWhisper ✨-自动检测.ass
+优化完成
+
+=========== Video Synthesis Task ===========
+Generate Video: False
+============================================
+不需要合成视频，跳过
+
+=========== Transcription Task ===========
+Model: FasterWhisper ✨
+Language: Auto
+Word Timestamp: False
+Output Format: SRT
+Model: large-v3-turbo
+Device: intel_npu
+Precision: int8
+VAD Filter: True
+VAD Method: silero_v4
+VAD Threshold: 0.4
+One Word Per Segment: True
+==========================================
+开始转换音频
+开始语音转录
+OpenVINO worker attempt 1/2 (device=intel_npu, precision=int8, hint=auto)
+OpenVINO active runtime device: CPU · Intel(R) Core(TM) Ultra 9 285H (int8)
+SRT 字幕文件已保存到: C:\Users\l250h\Desktop\01.srt
+UI startup: QApplication created
+UI startup: constructing MainWindow
+UI startup: window initialized
+UI startup: home page ready
+UI startup: settings page ready
+UI startup: subtitle page ready
+UI startup: batch page ready
+UI startup: main window ready
+UI startup: showing MainWindow
+UI startup: shown, entering event loop

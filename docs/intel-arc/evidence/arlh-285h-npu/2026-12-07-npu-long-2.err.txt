@@ -1,0 +1,48 @@
+Loading OpenVINO model: C:\Users\l250h\AppData\Local\VideoCaptioner\models\openvino\whisper-large-v3-turbo-int8-ov (device: NPU, precision: int8)
+2026-12-07 20:03:14 - openvino_asr - WARNING - Model large-v3-turbo is heavy for Intel NPU (Meteor Lake); small/base are recommended, GPU is preferred for large models
+Active OpenVINO runtime device: NPU · Intel(R) AI Boost (int8)
+Transcribing chunk 1/22 (0.0s - 60.0s)
+Chunk 1/22 done in 5.8s: 60.0s audio, 10.4x realtime
+Transcribing chunk 2/22 (60.0s - 120.0s)
+Chunk 2/22 done in 5.3s: 60.0s audio, 11.4x realtime
+Transcribing chunk 3/22 (120.0s - 180.0s)
+Chunk 3/22 done in 5.2s: 60.0s audio, 11.5x realtime
+Transcribing chunk 4/22 (180.0s - 240.0s)
+Chunk 4/22 done in 5.3s: 60.0s audio, 11.4x realtime
+Transcribing chunk 5/22 (240.0s - 300.0s)
+Chunk 5/22 done in 5.2s: 60.0s audio, 11.5x realtime
+Transcribing chunk 6/22 (300.0s - 360.0s)
+Chunk 6/22 done in 5.3s: 60.0s audio, 11.3x realtime
+Transcribing chunk 7/22 (360.0s - 420.0s)
+Chunk 7/22 done in 5.2s: 60.0s audio, 11.5x realtime
+Transcribing chunk 8/22 (420.0s - 480.0s)
+Chunk 8/22 done in 5.2s: 60.0s audio, 11.4x realtime
+Transcribing chunk 9/22 (480.0s - 540.0s)
+Chunk 9/22 done in 5.3s: 60.0s audio, 11.4x realtime
+Transcribing chunk 10/22 (540.0s - 600.0s)
+Chunk 10/22 done in 5.3s: 60.0s audio, 11.4x realtime
+Transcribing chunk 11/22 (600.0s - 660.0s)
+Chunk 11/22 done in 5.2s: 60.0s audio, 11.5x realtime
+Transcribing chunk 12/22 (660.0s - 720.0s)
+Chunk 12/22 done in 5.2s: 60.0s audio, 11.4x realtime
+Transcribing chunk 13/22 (720.0s - 780.0s)
+Chunk 13/22 done in 5.2s: 60.0s audio, 11.5x realtime
+Transcribing chunk 14/22 (780.0s - 840.0s)
+Chunk 14/22 done in 5.3s: 60.0s audio, 11.4x realtime
+Transcribing chunk 15/22 (840.0s - 900.0s)
+Chunk 15/22 done in 5.3s: 60.0s audio, 11.4x realtime
+Transcribing chunk 16/22 (900.0s - 960.0s)
+Chunk 16/22 done in 5.2s: 60.0s audio, 11.5x realtime
+Transcribing chunk 17/22 (960.0s - 1020.0s)
+Chunk 17/22 done in 5.3s: 60.0s audio, 11.4x realtime
+Transcribing chunk 18/22 (1020.0s - 1080.0s)
+Chunk 18/22 done in 5.2s: 60.0s audio, 11.5x realtime
+Transcribing chunk 19/22 (1080.0s - 1140.0s)
+Chunk 19/22 done in 5.3s: 60.0s audio, 11.3x realtime
+Transcribing chunk 20/22 (1140.0s - 1200.0s)
+Chunk 20/22 done in 5.2s: 60.0s audio, 11.4x realtime
+Transcribing chunk 21/22 (1200.0s - 1260.0s)
+Chunk 21/22 done in 5.3s: 60.0s audio, 11.4x realtime
+Transcribing chunk 22/22 (1260.0s - 1317.9s)
+Chunk 22/22 done in 5.2s: 57.9s audio, 11.2x realtime
+Transcription finished: 1317.9s audio in 116.2s (11.3x realtime)

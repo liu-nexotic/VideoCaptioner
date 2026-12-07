@@ -1,0 +1,6 @@
+Loading OpenVINO model: C:\Users\l250h\AppData\Local\VideoCaptioner\models\openvino\whisper-large-v3-turbo-int8-ov (device: NPU, precision: int8)
+2026-12-07 20:00:29 - openvino_asr - WARNING - Model large-v3-turbo is heavy for Intel NPU (Meteor Lake); small/base are recommended, GPU is preferred for large models
+Active OpenVINO runtime device: NPU · Intel(R) AI Boost (int8)
+Transcribing chunk 1/1 (0.0s - 21.6s)
+Chunk 1/1 done in 4.1s: 21.6s audio, 5.3x realtime
+Transcription finished: 21.6s audio in 4.1s (5.3x realtime)
