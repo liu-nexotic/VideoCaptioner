@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import ctypes
 import os
+import platform
 import re
 import shutil
 import subprocess
@@ -169,6 +170,35 @@ _NPU_GENERATION_KEYWORDS = {
 }
 
 
+_ARROW_LAKE_H_CPU_RE = re.compile(r"\bUltra\s+[579]\s+2\d{2}H\b", re.IGNORECASE)
+
+
+def cpu_name() -> str:
+    """Return the CPU model string without loading OpenVINO."""
+    if os.name == "nt":
+        try:
+            import winreg
+
+            key_path = r"HARDWARE\DESCRIPTION\System\CentralProcessor\0"
+            with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, key_path) as key:
+                value, _ = winreg.QueryValueEx(key, "ProcessorNameString")
+                if value:
+                    return str(value).strip()
+        except Exception:
+            pass
+    return (platform.processor() or "").strip()
+
+
+def is_arrow_lake_h() -> bool:
+    """True for Arrow Lake-H (Core Ultra 200H) CPUs.
+
+    The 285H exposes the same 7D1D NPU PCI ID as Meteor Lake, so the PCI
+    table alone would mislabel it as Meteor Lake. The CPU model is the
+    reliable discriminator here.
+    """
+    return bool(_ARROW_LAKE_H_CPU_RE.search(cpu_name()))
+
+
 def npu_generation() -> str:
     """Return the newest present NPU generation, e.g. ``"lunar_lake"``.
 
@@ -176,6 +206,10 @@ def npu_generation() -> str:
     Linux accel names, or no NPU at all). Callers should treat unknown as
     the most conservative behaviour.
     """
+    # Arrow Lake-H shares PCI DEV_7D1D with Meteor Lake, but its 285H/265H
+    # retail parts have 240s-stable NPU runs. Prefer the CPU identity.
+    if is_arrow_lake_h():
+        return "arrow_lake"
     for name in intel_npu_adapters():
         lowered = name.lower()
         for generation, keywords in _NPU_GENERATION_KEYWORDS.items():
@@ -239,6 +273,10 @@ def intel_npu_adapters() -> List[str]:
                                         for gen in gens
                                     )
                                     if matched_pci_label and not name_known:
+                                        if is_arrow_lake_h() and "meteor" in matched_pci_label.lower():
+                                            matched_pci_label = (
+                                                "Intel(R) AI Boost (Arrow Lake NPU)"
+                                            )
                                         names.append(matched_pci_label)
                                     else:
                                         names.append(desc or matched_pci_label)

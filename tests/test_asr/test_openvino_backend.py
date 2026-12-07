@@ -422,7 +422,7 @@ def test_npu_uses_shorter_chunks(monkeypatch):
     monkeypatch.setattr(hardware, "npu_generation", lambda: "meteor_lake")
     assert chunk_seconds_for_device("NPU") == NPU_CHUNK_SECONDS
     monkeypatch.setattr(hardware, "npu_generation", lambda: "arrow_lake")
-    assert chunk_seconds_for_device("NPU") == NPU_CHUNK_SECONDS
+    assert chunk_seconds_for_device("NPU") == CHUNK_SECONDS
     monkeypatch.setattr(hardware, "npu_generation", lambda: "panther_lake")
     assert chunk_seconds_for_device("NPU") == NPU_CHUNK_SECONDS
     # No stability data for unknown generations: stay conservative.
@@ -440,9 +440,72 @@ def test_npu_uses_shorter_chunks(monkeypatch):
     assert chunk_seconds_for_device("CPU") == CHUNK_SECONDS
 
 
+def test_npu_pipeline_reset_interval(monkeypatch):
+    from videocaptioner.core.asr.openvino_asr import (
+        NPU_PIPELINE_RESET_CHUNKS,
+        npu_pipeline_reset_chunks,
+    )
+
+    monkeypatch.delenv("VIDEOCAPTIONER_NPU_RESET_CHUNKS", raising=False)
+    assert npu_pipeline_reset_chunks() == NPU_PIPELINE_RESET_CHUNKS
+    assert NPU_PIPELINE_RESET_CHUNKS > 0
+
+    monkeypatch.setenv("VIDEOCAPTIONER_NPU_RESET_CHUNKS", "6")
+    assert npu_pipeline_reset_chunks() == 6
+    monkeypatch.setenv("VIDEOCAPTIONER_NPU_RESET_CHUNKS", "0")
+    assert npu_pipeline_reset_chunks() == 0
+    monkeypatch.setenv("VIDEOCAPTIONER_NPU_RESET_CHUNKS", "invalid")
+    assert npu_pipeline_reset_chunks() == NPU_PIPELINE_RESET_CHUNKS
+
+
+def test_arrow_lake_h_cpu_detection(monkeypatch):
+    from videocaptioner.core.utils import hardware
+
+    monkeypatch.setattr(
+        hardware,
+        "cpu_name",
+        lambda: "Intel(R) Core(TM) Ultra 9 285H",
+    )
+    assert hardware.is_arrow_lake_h() is True
+    monkeypatch.setattr(
+        hardware,
+        "cpu_name",
+        lambda: "Intel(R) Core(TM) Ultra 5 245H",
+    )
+    assert hardware.is_arrow_lake_h() is True
+    monkeypatch.setattr(
+        hardware,
+        "cpu_name",
+        lambda: "Intel(R) Core(TM) Ultra 7 155H",
+    )
+    assert hardware.is_arrow_lake_h() is False
+    monkeypatch.setattr(
+        hardware,
+        "cpu_name",
+        lambda: "Intel(R) Core(TM) Ultra 7 258V",
+    )
+    assert hardware.is_arrow_lake_h() is False
+
+
+def test_npu_generation_prefers_arrow_lake_cpu(monkeypatch):
+    from videocaptioner.core.utils import hardware
+
+    monkeypatch.setattr(hardware, "is_arrow_lake_h", lambda: True)
+    monkeypatch.setattr(
+        hardware,
+        "intel_npu_adapters",
+        lambda: ["Intel(R) AI Boost (Meteor Lake NPU)"],
+    )
+    assert hardware.npu_generation() == "arrow_lake"
+
+
 def test_npu_generation_matches_adapter_labels(monkeypatch):
     from videocaptioner.core.utils.hardware import npu_generation
 
+    # Keep this test independent of the host CPU model.
+    monkeypatch.setattr(
+        "videocaptioner.core.utils.hardware.is_arrow_lake_h", lambda: False
+    )
     monkeypatch.setattr(
         "videocaptioner.core.utils.hardware.intel_npu_adapters",
         lambda: ["Intel(R) AI Boost (Lunar Lake NPU)"],

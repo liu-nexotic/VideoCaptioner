@@ -63,11 +63,24 @@ logger = setup_logger("openvino_asr")
 CHUNK_SECONDS = 240
 # The Meteor Lake NPU wedges (ZE_RESULT_ERROR_DEVICE_LOST) on a first 240s call
 # with large models; 60s matches the previously stable short-clip runs. Lunar
-# Lake (NPU 4000) ran 240s chunks stably across long sessions, so it gets the
-# full window back; unknown generations stay conservative. Override per run
+# Lake (NPU 4000) and Arrow Lake-H (Core Ultra 200H, NPU 3720) have both run
+# 240s chunks stably; unknown generations stay conservative. Override per run
 # with VIDEOCAPTIONER_NPU_CHUNK_SECONDS.
 NPU_CHUNK_SECONDS = 60
-NPU_FAST_CHUNK_GENERATIONS = ("lunar_lake",)
+NPU_FAST_CHUNK_GENERATIONS = ("lunar_lake", "arrow_lake")
+# Rebuild the NPU pipeline periodically to clear the plugin's KV cache. The
+# Meteor Lake log showed "KV-Cache is full" at chunk 17/24 with 60s chunks;
+# resetting before that point keeps long jobs on the NPU. Rebuilds hit the
+# on-disk blob cache and cost only a few seconds.
+NPU_PIPELINE_RESET_CHUNKS = 12
+
+
+def npu_pipeline_reset_chunks() -> int:
+    """How many chunks to run before rebuilding the NPU pipeline (0 = never)."""
+    raw = os.environ.get("VIDEOCAPTIONER_NPU_RESET_CHUNKS", "").strip()
+    if raw.isdigit():
+        return int(raw)
+    return NPU_PIPELINE_RESET_CHUNKS
 
 
 def chunk_seconds_for_device(device: str) -> int:
@@ -562,7 +575,7 @@ class OpenVINOASR(BaseASR):
             "large-v3-turbo",
         ):
             logger.warning(
-                "Model %s is heavy for Intel NPU (Meteor Lake); "
+                "Model %s is heavy for this Intel NPU; "
                 "small/base are recommended, GPU is preferred for large models",
                 self.model_name,
             )
@@ -775,7 +788,15 @@ class OpenVINOASR(BaseASR):
 
         all_segments: List[ASRDataSeg] = []
         started = time.perf_counter()
+        reset_every = npu_pipeline_reset_chunks() if _is_npu_device(self.used_device) else 0
         for index in range(chunk_count):
+            if reset_every and index > 0 and index % reset_every == 0:
+                logger.info(
+                    "Rebuilding NPU pipeline before chunk %d/%d to clear the KV cache",
+                    index + 1,
+                    chunk_count,
+                )
+                self._rebuild_pipeline()
             start_sample = index * chunk_samples
             end_sample = min(total_samples, start_sample + chunk_samples)
             chunk = audio[start_sample:end_sample]
