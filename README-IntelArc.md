@@ -48,10 +48,11 @@ videocaptioner-gui
 
 ## 2. 设备选择与实测性能
 
-> 测试机为 **Core Ultra 7 155H QS（Quality Sample，质量验证样品）**，
+> 测试机为 **Core Ultra 7 155H QS（Quality Sample，QDF `Q3TD`）**，
 > 32 GB，Arc iGPU 7D55，Intel AI Boost NPU 3720，Windows 11 26300。
 > QS 样品的硅片/固件可能与零售正式版不同，下文的 NPU/GPU 结论仅代表该样品；
-> 欢迎正式版硬件用户反馈实际表现。
+> 欢迎正式版硬件用户反馈实际表现。详细异常记录见
+> [`docs/intel-arc/witness-report-155h-qs.md`](docs/intel-arc/witness-report-155h-qs.md)。
 
 ### 2.1 v10 实测（2026-11-27）
 
@@ -267,6 +268,7 @@ docs/
   config/intel-arc-gpu.md                # 使用与原理说明
   intel-arc/test-report.md               # 测试与诊断归档
   intel-arc/test-log-2026-11-27.md       # v10 实测记录
+  intel-arc/witness-report-155h-qs.md    # 155H QS（QDF Q3TD）异常目击报告
   intel-arc/release-v10.md               # v10 发布说明与版本兼容性
 build/
   installer.iss                          # Inno Setup 打包定义
@@ -300,6 +302,7 @@ v11 安装包：272,564,091 字节（259.9 MB），SHA-256
 - [`docs/config/intel-arc-gpu.md`](docs/config/intel-arc-gpu.md)：架构、模型、排障
 - [`docs/intel-arc/test-report.md`](docs/intel-arc/test-report.md)：崩溃证据与实测数据
 - [`docs/intel-arc/test-log-2026-11-27.md`](docs/intel-arc/test-log-2026-11-27.md)：v10 实测记录（CPU/GPU/NPU、int8 bug）
+- [`docs/intel-arc/witness-report-155h-qs.md`](docs/intel-arc/witness-report-155h-qs.md)：155H QS（QDF Q3TD）异常目击报告（GPU/NPU/平台）
 - [`docs/intel-arc/release-v10.md`](docs/intel-arc/release-v10.md)：v10 发布说明与已知问题
 - [`docs/intel-arc/release-v11.md`](docs/intel-arc/release-v11.md)：v11 发布说明（NPU 世代分块 + 合成可靠性）
 - [`BRANCH.md`](BRANCH.md)：分支变更摘要
