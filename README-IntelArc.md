@@ -11,7 +11,7 @@ Whisper 语音转写（不依赖 NVIDIA CUDA，也不上传音频）。
 
 > 归档状态：CPU 与 GPU(f32) 完整通过；NPU 长音频在 QS 样品上会 `DEVICE_LOST`
 > 并回退 CPU（无冻屏）。详见 2.2 版本对照与 v10 说明。
-> 自 v8 起安装包不再内置模型；v11 安装包约 259.9 MB，首次使用时按需自动拉取。
+> 自 v8 起安装包不再内置模型；v12 安装包约 259.9 MB，首次使用时按需自动拉取。
 
 ---
 
@@ -19,7 +19,7 @@ Whisper 语音转写（不依赖 NVIDIA CUDA，也不上传音频）。
 
 ### 使用安装包（推荐）
 
-运行 `VideoCaptioner-IntelArc-Setup-v11.exe`（Windows 10/11 x64，无需管理员权限）。
+运行 `VideoCaptioner-IntelArc-Setup-v12.exe`（Windows 10/11 x64，无需管理员权限）。
 
 安装后：设置 → 转录 → Faster Whisper：
 
@@ -83,11 +83,12 @@ videocaptioner-gui
 > 历史版本（v6–v9）的 NPU 使用 240 s chunk，整集约 189 s / 7.4x，但
 > `DEVICE_LOST` 风险更高；不同版本的 GPU/CPU/NPU 行为差异见下表。
 
-### 2.2 版本兼容性对照（v6–v10）
+### 2.2 版本兼容性对照（v6–v12）
 
 | 版本 | 安装包 / 模型 | 核显（iGPU） | NPU | 失败回退 | 设备选择 | 其他 |
 | --- | --- | --- | --- | --- | --- | --- |
-| **v11（当前）** | 259.9 MB，模型按需下载 | **仅 f32**；QS 上 int8/无 hint 会 `CL_OUT_OF_HOST_MEMORY` / `0xc0000409`；约 7.0x | Lunar Lake 240 s；Meteor/Arrow/Panther/未知 60 s；large 长音频可能 `DEVICE_LOST` | **NPU → CPU** | 设备类型与具体 GPU **合并按名称选择**，`自动` 在纯核显机器优先 NPU | v10 基础 + ffmpeg 超时、撇号路径 staging、时长守卫 |
+| **v12（当前）** | 259.9 MB，模型按需下载 | **仅 f32**；QS int8 崩溃仍适用；285H f32 约 6.2x | **ARL-H 240 s**；Lunar 240 s；Meteor/Panther/未知 60 s；每 12 块重建 pipeline 清 KV cache | **NPU → CPU** | 合并按名称选择 | v11 + `fp16`→`f16` 修复、ARL-H 识别、240 s 与周期重置 |
+| v11 | 259.9 MB，模型按需下载 | 仅 f32；QS 上 int8/无 hint 会 `CL_OUT_OF_HOST_MEMORY` / `0xc0000409`；约 7.0x | Lunar Lake 240 s；Meteor/Arrow/Panther/未知 60 s；large 长音频可能 `DEVICE_LOST` | NPU → CPU | 设备类型与具体 GPU 合并按名称选择 | v10 基础 + ffmpeg 超时、撇号路径 staging、时长守卫 |
 | v10 | 259.9 MB，模型按需下载 | 仅 f32；约 7.0x | 60 s chunk；约 6.0x | NPU → CPU | 合并按名称选择 | 无 ASR 结果缓存；QSV 启动探测已移除；编译心跳 |
 | v9（本地构建，未发布） | 245 MB，模型按需下载 | f32；约 4–7x | 240 s chunk；整集约 7.4x | NPU → GPU → CPU | 枚举设备 + 单独 GPU 名称卡 | 活跃设备标签；QSV 启动探测仍在，部分机器启动可能冻屏 |
 | v8（v10 前 Latest） | 245 MB，模型按需下载 | f32；约 4–7x | 240 s chunk | NPU → GPU → CPU | 枚举设备 | 无活跃设备标签；QSV 启动探测仍在 |
@@ -100,15 +101,18 @@ videocaptioner-gui
 - **模型分发**：v7 及更早安装包内置模型（902.5 MB）；v8+ 为瘦安装包，首次使用按需下载。
 - **核显精度**：v6 起对 iGPU 强制 `f32`；v5 及更早走默认/int8 路径。老版本能跑 int8
   依赖当时机器上已存在的 OpenCL 内核缓存，**不代表在全新机器上也能复现**。
-- **NPU 分块**：v11 中 Lunar Lake 为 240 s，Meteor/Arrow/Panther/未知仍为
-  60 s；v10 全部 60 s；v6–v9 为 240 s。240 s 在 QS Meteor Lake 上更容易触发
-  `DEVICE_LOST`。
-- **失败回退**：v10/v11 NPU 失败只回退 **CPU**（不回退核显）；v6–v9 会回退 GPU。
+- **NPU 分块**：v12 中 Arrow Lake-H 与 Lunar Lake 为 240 s，Meteor/Panther/未知
+  为 60 s；v11 中 Lunar Lake 240 s，其余 60 s；v10 全部 60 s；v6–v9 为 240 s。
+  v12 另加每 12 块重建 NPU pipeline 的 KV cache 清理机制。
+- **失败回退**：v10 起 NPU 失败只回退 **CPU**（不回退核显）；v6–v9 会回退 GPU。
 - **设备选择**：v10 起把设备类型与具体 GPU 名称合并，可按名称直接选择。
 - **结果缓存**：v10 起转录结果不缓存，每次重新识别；旧版会命中 ASR 缓存。
 - **合成可靠性**：v11 起所有 ffmpeg 调用有超时，ASS/字体路径含撇号时自动
   staging 到安全路径，视频时长解析失败会直接报错。
-- **QS 说明**：以上 v10/v11 的 NPU/GPU 结论基于 QS 样品，正式版硬件可能不同。
+- **GPU 精度提示**：v12 起 `fp16`/`f16` 正确映射为 OpenVINO 的 `f16`；v11 的
+  显式 `fp16` 会被 OpenVINO 拒绝。
+- **QS 说明**：以上 v10/v11 的 NPU/GPU 结论基于 QS 样品；v12 的 240 s 与复位
+  机制额外在零售版 285H 上验证，正式版硬件结果可能不同。
 
 ### 2.3 台式机参考性能（Arc Pro B50 / UHD 770）
 
@@ -279,6 +283,8 @@ docs/
   intel-arc/witness-report-arlh-285h-npu.md # 285H 正式版 NPU KV-Cache 目击与复测
   intel-arc/test-log-2026-12-07-arlh-gpu-cpu.md # 285H GPU/CPU 回归
   intel-arc/release-v10.md               # v10 发布说明与版本兼容性
+  intel-arc/release-v11.md               # v11 发布说明
+  intel-arc/release-v12.md               # v12 发布说明
 build/
   installer.iss                          # Inno Setup 打包定义
   portable/                              # 便携 Python 运行时 + 模型载荷
@@ -298,11 +304,11 @@ build/portable/runtime/python.exe -m pip install --no-deps --force-reinstall dis
 ISCC.exe build/installer.iss
 
 # 3) 产物（不再封装模型，首次运行按需自动拉取）
-dist/VideoCaptioner-IntelArc-Setup-v11.exe
+dist/VideoCaptioner-IntelArc-Setup-v12.exe
 ```
 
-v11 安装包：272,564,091 字节（259.9 MB），SHA-256
-`0590c398486184f8f8bb10b52f2c2e54d7e7b081a2825fd54b281240c040fe29`。
+v12 安装包：272,566,065 字节（259.9 MB），SHA-256
+`699998e7b36fb54f1108d99d7fb81590386c4e2fad2c60d1fdb8c72fe20f21e0`。
 
 ---
 
@@ -316,4 +322,5 @@ v11 安装包：272,564,091 字节（259.9 MB），SHA-256
 - [`docs/intel-arc/test-log-2026-12-07-arlh-gpu-cpu.md`](docs/intel-arc/test-log-2026-12-07-arlh-gpu-cpu.md)：285H GPU/CPU 回归（QS iGPU 问题检查）
 - [`docs/intel-arc/release-v10.md`](docs/intel-arc/release-v10.md)：v10 发布说明与已知问题
 - [`docs/intel-arc/release-v11.md`](docs/intel-arc/release-v11.md)：v11 发布说明（NPU 世代分块 + 合成可靠性）
+- [`docs/intel-arc/release-v12.md`](docs/intel-arc/release-v12.md)：v12 发布说明（fp16 修复 + ARL-H 240 s + NPU 缓存重置）
 - [`BRANCH.md`](BRANCH.md)：分支变更摘要
