@@ -1,0 +1,2 @@
+GPU=Intel(R) Arc(TM) 140T GPU (16GB) (iGPU)
+HINT=fp16

@@ -57,7 +57,7 @@ videocaptioner-gui
 > 2026-12 起笔记本测试平台已换为 **Core Ultra 9 285H（Arrow Lake-H）正式版**；
 > 下文 v10/v11 的性能与问题数据仍来自上面的 155H QS 样品。285H 首批数据：
 > NPU 短片 5.3x，21.97 分钟 22 块两次 11.3x，真实 22:20 视频 240 秒分块 6 块
-> 12.4x 通过；历史 1420 秒音频曾在 chunk 17/24
+> 12.4x 通过；同视频 GPU f32 6.2x、CPU 6.3x。历史 1420 秒音频曾在 chunk 17/24
 > 报 `KV-Cache is full` 并回退 CPU（7.9x），详见
 > [`docs/intel-arc/witness-report-arlh-285h-npu.md`](docs/intel-arc/witness-report-arlh-285h-npu.md)。
 
@@ -277,6 +277,7 @@ docs/
   intel-arc/test-log-2026-11-27.md       # v10 实测记录
   intel-arc/witness-report-155h-qs.md    # 155H QS（QDF Q3TD）异常目击报告
   intel-arc/witness-report-arlh-285h-npu.md # 285H 正式版 NPU KV-Cache 目击与复测
+  intel-arc/test-log-2026-12-07-arlh-gpu-cpu.md # 285H GPU/CPU 回归
   intel-arc/release-v10.md               # v10 发布说明与版本兼容性
 build/
   installer.iss                          # Inno Setup 打包定义
@@ -312,6 +313,7 @@ v11 安装包：272,564,091 字节（259.9 MB），SHA-256
 - [`docs/intel-arc/test-log-2026-11-27.md`](docs/intel-arc/test-log-2026-11-27.md)：v10 实测记录（CPU/GPU/NPU、int8 bug）
 - [`docs/intel-arc/witness-report-155h-qs.md`](docs/intel-arc/witness-report-155h-qs.md)：155H QS（QDF Q3TD）异常目击报告（GPU/NPU/平台）
 - [`docs/intel-arc/witness-report-arlh-285h-npu.md`](docs/intel-arc/witness-report-arlh-285h-npu.md)：285H 正式版 NPU `KV-Cache is full` 目击与复测报告
+- [`docs/intel-arc/test-log-2026-12-07-arlh-gpu-cpu.md`](docs/intel-arc/test-log-2026-12-07-arlh-gpu-cpu.md)：285H GPU/CPU 回归（QS iGPU 问题检查）
 - [`docs/intel-arc/release-v10.md`](docs/intel-arc/release-v10.md)：v10 发布说明与已知问题
 - [`docs/intel-arc/release-v11.md`](docs/intel-arc/release-v11.md)：v11 发布说明（NPU 世代分块 + 合成可靠性）
 - [`BRANCH.md`](BRANCH.md)：分支变更摘要

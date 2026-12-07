@@ -1,0 +1,5 @@
+GPU=Intel(R) Arc(TM) 140T GPU (16GB) (iGPU)
+HINT=default
+COMPILED
+INFERRED
+OK

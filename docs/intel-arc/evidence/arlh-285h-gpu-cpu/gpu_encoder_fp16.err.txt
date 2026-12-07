@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "C:\Users\Public\Documents\gpu_encoder_test.py", line 15, in <module>
+    compiled = core.compile_model(model, "GPU", props)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\l250h\AppData\Local\VideoCaptioner-IntelArc\runtime\Lib\site-packages\openvino\_ov_api.py", line 646, in compile_model
+    super().compile_model(model, device_name, {} if config is None else config),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Exception from src\inference\src\cpp\core.cpp:120:
+Exception from src\inference\src\dev\plugin.cpp:54:
+Exception from src\inference\src\dev\plugin_config.cpp:95:
+Invalid value: fp16 for property: INFERENCE_PRECISION_HINT
+Property description: Model floating-point inference precision. Supported values: { f16, f32, dynamic }
+
+
+

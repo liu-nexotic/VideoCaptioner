@@ -1,0 +1,12 @@
+PROGRESS 1|正在编译/加载 Intel GPU 模型（首次运行可能需要几分钟）
+PROGRESS 18|OpenVINO model large-v3-turbo (int8) is ready
+PROGRESS 2|正在编译/加载模型: GPU (int8)，首次运行可能需要几分钟
+PROGRESS 20|设备: GPU · Intel(R) Arc(TM) 140T GPU (16GB) (iGPU) (int8, f32)
+PROGRESS 33|transcribing 1/6 (42.9s, 5.6x realtime)
+PROGRESS 46|transcribing 2/6 (43.2s, 5.6x realtime)
+PROGRESS 59|transcribing 3/6 (43.4s, 5.5x realtime)
+PROGRESS 72|transcribing 4/6 (34.3s, 7.0x realtime)
+PROGRESS 85|transcribing 5/6 (41.5s, 5.8x realtime)
+PROGRESS 98|transcribing 6/6 (11.7s, 11.9x realtime)
+PROGRESS 100|completed
+DONE

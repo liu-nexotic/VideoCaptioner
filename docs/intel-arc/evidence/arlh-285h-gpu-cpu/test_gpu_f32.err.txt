@@ -1,0 +1,15 @@
+Loading OpenVINO model: C:\Users\l250h\AppData\Local\VideoCaptioner\models\openvino\whisper-large-v3-turbo-int8-ov (device: GPU, precision: int8, hint: f32)
+Active OpenVINO runtime device: GPU · Intel(R) Arc(TM) 140T GPU (16GB) (iGPU) (int8, f32)
+Transcribing chunk 1/6 (0.0s - 240.0s)
+Chunk 1/6 done in 42.9s: 240.0s audio, 5.6x realtime
+Transcribing chunk 2/6 (240.0s - 480.0s)
+Chunk 2/6 done in 43.2s: 240.0s audio, 5.6x realtime
+Transcribing chunk 3/6 (480.0s - 720.0s)
+Chunk 3/6 done in 43.4s: 240.0s audio, 5.5x realtime
+Transcribing chunk 4/6 (720.0s - 960.0s)
+Chunk 4/6 done in 34.3s: 240.0s audio, 7.0x realtime
+Transcribing chunk 5/6 (960.0s - 1200.0s)
+Chunk 5/6 done in 41.5s: 240.0s audio, 5.8x realtime
+Transcribing chunk 6/6 (1200.0s - 1340.1s)
+Chunk 6/6 done in 11.7s: 140.1s audio, 11.9x realtime
+Transcription finished: 1340.1s audio in 217.1s (6.2x realtime)
