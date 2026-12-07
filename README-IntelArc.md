@@ -53,6 +53,9 @@ videocaptioner-gui
 > QS 样品的硅片/固件可能与零售正式版不同，下文的 NPU/GPU 结论仅代表该样品；
 > 欢迎正式版硬件用户反馈实际表现。详细异常记录见
 > [`docs/intel-arc/witness-report-155h-qs.md`](docs/intel-arc/witness-report-155h-qs.md)。
+>
+> 2026-12 起笔记本测试平台已换为 **Core Ultra 9 285H（Arrow Lake-H）正式版**；
+> 下文 v10/v11 的性能与问题数据仍来自上面的 155H QS 样品，新平台数据待补。
 
 ### 2.1 v10 实测（2026-11-27）
 
